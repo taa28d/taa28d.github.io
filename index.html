@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050404">
+<title>taa28d</title>
+<meta name="description" content="好きなもの、作ったもの、経歴">
+<link rel="canonical" href="https://taa28d.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://taa28d.github.io/">
+<meta property="og:title" content="taa28d">
+<meta property="og:description" content="好きなもの、作ったもの、経歴">
+<meta property="og:image" content="https://taa28d.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="fetch" crossorigin href="img/room/d0s.webp" media="(orientation: landscape)">
+<link rel="preload" as="fetch" crossorigin href="img/room/m0s.webp" media="(orientation: portrait)">
+<link rel="modulepreload" href="js/app.js">
+<link rel="modulepreload" href="js/camera.js">
+<link rel="modulepreload" href="js/content.js">
+<link rel="modulepreload" href="js/dom.js">
+<link rel="modulepreload" href="js/gl.js">
+<link rel="modulepreload" href="js/glass.js">
+<link rel="modulepreload" href="js/grass.js">
+<link rel="modulepreload" href="js/input.js">
+<link rel="modulepreload" href="js/math.js">
+<link rel="modulepreload" href="js/model.js">
+<link rel="modulepreload" href="js/room.js">
+<link rel="modulepreload" href="js/router.js">
+<link rel="modulepreload" href="js/screens.js">
+<link rel="modulepreload" href="js/views.js">
+<link rel="modulepreload" href="js/parts/bar.js">
+<link rel="modulepreload" href="js/parts/lights.js">
+<link rel="modulepreload" href="js/parts/likes.js">
+<link rel="modulepreload" href="js/parts/monitor.js">
+<link rel="modulepreload" href="js/parts/phone.js">
+<script type="module" src="js/start.js"></script>
+</head>
+<body>
+<!-- 載せる中身はここだけ。部屋（3D）もここを読み取って見せる。3D や JavaScript が使えないときは、このまま文字のページになる -->
+<main>
+  <h1>taa28d</h1>
+  <picture>
+    <source media="(orientation: portrait)" srcset="img/photo-m.webp" width="1080" height="1200">
+    <img src="img/photo-d.webp" width="1920" height="1080" alt="夜の作業部屋の机" loading="lazy">
+  </picture>
+
+  <section id="likes">
+    <h2>好きなもの</h2>
+    <ul>
+      <li data-id="characters">キャラクター</li>
+      <li data-id="parks">テーマパーク</li>
+      <li data-id="languages">韓国語・英語</li>
+      <li data-id="headphones">ヘッドホン</li>
+      <li data-id="phones">スマホ
+        <ul><li>iPhone 18 Pro Max</li><li>Galaxy Z Fold7</li><li>Xiaomi 17 Ultra</li></ul>
+      </li>
+      <li data-id="laptop">パソコン
+        <ul><li>Zephyrus G14</li></ul>
+      </li>
+    </ul>
+  </section>
+
+  <section id="works">
+    <h2>作ったもの</h2>
+    <ul>
+      <li data-shot="img/apps/fairytime.webp"><span><img src="img/icons/fairytime.webp" width="60" height="60" alt="" loading="lazy">FairyTime</span></li>
+      <li data-shot="img/apps/toeic-mimi.webp"><a href="https://taa28d.github.io/toeic-mimi/" target="_blank" rel="noopener noreferrer"><img src="img/icons/toeic-mimi.webp" width="60" height="60" alt="" loading="lazy">Mimi's TOEIC</a></li>
+      <li data-shot="img/apps/card-navi.webp"><a href="https://taa28d.github.io/card-navi/" target="_blank" rel="noopener noreferrer"><img src="img/icons/card-navi.webp" width="60" height="60" alt="" loading="lazy">カードナビ</a></li>
+      <li data-shot="img/apps/korean-number-quiz.webp"><a href="https://taa28d.github.io/korean-number-quiz/" target="_blank" rel="noopener noreferrer"><img src="img/icons/korean-number-quiz.webp" width="60" height="60" alt="" loading="lazy">韓国語 数詞クイズ</a></li>
+    </ul>
+  </section>
+
+  <section id="career">
+    <h2>経歴</h2>
+    <ol>
+      <li><time datetime="2025-03">2025.3</time> 経済学部を卒業</li>
+      <li><time datetime="2025-04">2025.4</time> ITコンサルの仕事へ</li>
+      <li data-start><time datetime="2026">2026</time> アプリづくりにハマる
+        <span><img src="img/icons/korean-number-quiz.webp" width="44" height="44" alt="" loading="lazy"><img src="img/icons/card-navi.webp" width="44" height="44" alt="" loading="lazy"><img src="img/icons/toeic-mimi.webp" width="44" height="44" alt="" loading="lazy"><img src="img/icons/fairytime.webp" width="44" height="44" alt="" loading="lazy"></span>
+      </li>
+    </ol>
+  </section>
+
+  <section id="github">
+    <h2>GitHub</h2>
+    <ul>
+      <li><a href="https://github.com/taa28d" target="_blank" rel="noopener noreferrer">taa28d</a></li>
+      <li><a href="https://github.com/taa28d/toeic-mimi" target="_blank" rel="noopener noreferrer"><img src="img/icons/toeic-mimi.webp" width="60" height="60" alt="" loading="lazy">toeic-mimi</a></li>
+      <li><a href="https://github.com/taa28d/card-navi" target="_blank" rel="noopener noreferrer"><img src="img/icons/card-navi.webp" width="60" height="60" alt="" loading="lazy">card-navi</a></li>
+      <li><a href="https://github.com/taa28d/korean-number-quiz" target="_blank" rel="noopener noreferrer"><img src="img/icons/korean-number-quiz.webp" width="60" height="60" alt="" loading="lazy">korean-number-quiz</a></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,145 @@
+/* 書体は端末に入っている物だけを使う（外から読まない） */
+:root {
+  --night: #050404;
+  --text: #f3eee8;
+  --quiet: #a49c94;
+  font-family: -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  color-scheme: dark;
+  background: var(--night);
+  color: var(--text);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ---- 部屋が開くまで：名前だけ出しておく。JavaScript が使えないときは、すぐ文字のページになる */
+@media (scripting: enabled) {
+  html:not([data-mode]) main { display: none; }
+  html:not([data-mode]) body::before,
+  html[data-mode=room] body::before {
+    content: "taa28d";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    background: var(--night);
+    color: var(--quiet);
+    font-size: 15px;
+    font-weight: 600;
+    pointer-events: none;
+    transition: opacity .9s;
+  }
+}
+html[data-mode=room] main { display: none; }
+html[data-mode=room] body::before { opacity: 0; }
+
+/* ---- 文字のページ */
+main { max-width: 1080px; margin: 0 auto; padding: max(40px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(72px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); font-size: 17px; line-height: 1.5; }
+main h1 { margin: 0 0 24px; font-size: 22px; font-weight: 650; }
+main picture > img { display: block; width: 100%; height: auto; border-radius: 20px; }
+main section { display: grid; grid-template-columns: 160px 1fr; gap: 24px; margin-top: 64px; }
+main h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 48px; color: var(--quiet); }
+main ul, main ol { margin: 0; padding: 0; list-style: none; }
+main section > ul, main section > ol { display: grid; gap: 8px 32px; }
+#likes > ul { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+#likes > ul > li { padding: 11px 0; font-weight: 600; }
+#likes li li { font-weight: 400; color: var(--quiet); }
+#works > ul, #github > ul { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+#works li > *, #github li > * { display: flex; align-items: center; gap: 16px; min-height: 76px; font-weight: 600; }
+#github li:first-child { grid-column: 1 / -1; }
+#github li:first-child > * { min-height: 48px; }
+main li img { display: block; flex: none; border-radius: 23.5%; }
+main a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+#career li { display: grid; grid-template-columns: 76px 1fr; padding: 11px 0; font-weight: 600; }
+#career time { font-weight: 400; color: var(--quiet); font-variant-numeric: tabular-nums; }
+#career span { grid-column: 2; display: flex; gap: 12px; padding-top: 14px; }
+@media (max-width: 640px) {
+  main section { grid-template-columns: 1fr; gap: 8px; margin-top: 48px; }
+}
+
+/* ---- 部屋。中の文字とボタンは、描いた部屋の上にぴったり重ねる */
+.room {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--night);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pinch-zoom;
+  overscroll-behavior: none;
+}
+html[data-mode=room], html[data-mode=room] body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.room button, .room a { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.room img { display: block; pointer-events: none; }
+.view { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.safe { position: absolute; inset: 0; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+.unseen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.room .motion { position: absolute; left: calc(18px + env(safe-area-inset-left, 0px)); top: calc(18px + env(safe-area-inset-top, 0px)); min-width: 88px; height: 46px; border-radius: 23px; background: rgba(20, 16, 14, .72); }
+
+/* 好きなものの札 */
+.tag { position: absolute; left: 0; top: 0; height: 44px; display: flex; align-items: center; justify-content: center; white-space: nowrap; visibility: hidden; }
+.thread { position: absolute; left: 0; top: 0; width: 1px; height: 1px; background: rgba(255, 255, 255, .75); transform-origin: 0 0; visibility: hidden; pointer-events: none; }
+
+/* モニターの中 */
+.monitor, .phone { position: absolute; left: 0; top: 0; transform-origin: 0 0; visibility: hidden; }
+.monitor { overflow: hidden; }
+.monitor > * { position: absolute; left: 0; top: 0; }
+.app img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+/* 動く背景の明るい帯が後ろを通っても読めるように、まわりを暗くする */
+.name, .repo, .time { text-shadow: 0 0 2px rgba(0, 0, 0, .55), 0 0 6px rgba(0, 0, 0, .75), 0 0 14px rgba(0, 0, 0, .75), 0 1px 22px rgba(0, 0, 0, .7); }
+.name { font-weight: 600; white-space: nowrap; pointer-events: none; }
+.room .open { width: 112px; height: 46px; border-radius: 23px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; }
+.step { width: 100%; margin: 0; text-align: center; font-weight: 600; letter-spacing: .01em; white-space: nowrap; pointer-events: none; }
+.icons { display: flex; justify-content: center; gap: 12px; margin-top: 18px; }
+.icons img { width: 44px; height: 44px; border-radius: 10.5px; box-shadow: 0 6px 16px rgba(0, 0, 0, .28); }
+.years { cursor: grab; touch-action: none; }
+.years button { position: absolute; top: 0; height: 100%; overflow: hidden; color: transparent; font-size: 1px; }
+
+/* iPhone の中（390×849 で作って、縮めて重ねる） */
+.phone { width: 390px; height: 849px; }
+.phone > * { position: absolute; }
+.time { left: 46px; top: 19px; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.status { right: 28px; top: 23px; overflow: visible; filter: drop-shadow(0 0 3px rgba(0, 0, 0, .55)) drop-shadow(0 0 7px rgba(0, 0, 0, .5)); }
+.who { left: 36px; top: 116px; font-size: 20px; font-weight: 600; }
+.grass { left: 34px; top: 160px; width: 322px; display: grid; grid-template-rows: repeat(7, 1fr); grid-auto-flow: column; gap: 5px; }
+.grass i { display: block; aspect-ratio: 1; border-radius: 6px; background: rgba(255, 255, 255, .13); }
+.repo { top: 414px; width: 108px; text-align: center; }
+.repo img { width: 82px; height: 82px; margin: 0 auto 9px; border-radius: 19px; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); }
+.room .github { left: 26px; right: 26px; bottom: 30px; height: 76px; border-radius: 38px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 17px; font-weight: 600; }
+.island, .bubble { left: 0; top: 0; overflow: hidden; background: #000; cursor: pointer; }
+.bubble { width: 34px; height: 34px; border-radius: 17px; }
+.island > img, .bubble img { position: absolute; left: 7px; top: 7px; width: 20px; height: 20px; border-radius: 27%; }
+.note { position: absolute; inset: 0; }
+.note img { position: absolute; left: 13px; top: 50%; width: 50px; height: 50px; margin-top: -25px; border-radius: 27%; }
+.note b { position: absolute; left: 76px; top: 50%; margin-top: -12px; font-size: 17px; line-height: 24px; font-weight: 600; white-space: nowrap; }
+.note svg { position: absolute; right: 22px; top: 50%; width: 34px; height: 34px; margin-top: -17px; }
+.lens { left: 215px; top: 23px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #26366a 0, #0c132e 42%, #05060d 78%); pointer-events: none; }
+
+/* 下のバー。見える文字は、描いた絵のほう */
+.bar { position: absolute; left: 0; top: 0; display: flex; touch-action: none; }
+.bar button { flex: 1; overflow: hidden; color: transparent; font-size: 1px; }
+
+/* 明かりのパネル */
+.bulb { position: absolute; right: 0; top: 0; width: 50px; height: 50px; border-radius: 25px; display: flex; align-items: center; justify-content: center; }
+.panel { position: absolute; left: 0; top: 0; width: 196px; height: 200px; transform-origin: 100% 0; visibility: hidden; }
+.panel > * { position: absolute; }
+.dimmer { left: 18px; top: 18px; width: 62px; height: 164px; border-radius: 26px; overflow: hidden; background: rgba(0, 0, 0, .26); touch-action: none; cursor: ns-resize; }
+.dimmer i { position: absolute; inset: 0; background: #fff; transform-origin: 50% 100%; }
+.dimmer svg { position: absolute; left: 19px; bottom: 18px; }
+.room .night { left: 94px; top: 18px; width: 84px; height: 62px; border-radius: 31px; background: rgba(0, 0, 0, .26); display: flex; align-items: center; justify-content: center; }
+.color { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+.color i { width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); transition: box-shadow .2s; }
+.color[aria-pressed=true] i { box-shadow: 0 0 0 2.5px rgba(20, 16, 14, .9), 0 0 0 5px #fff; }
